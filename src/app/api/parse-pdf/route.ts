@@ -1,3 +1,4 @@
+import "pdf-parse/worker";
 import { NextRequest, NextResponse } from "next/server";
 import { PDFParse } from "pdf-parse";
 
