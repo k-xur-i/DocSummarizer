@@ -4,11 +4,13 @@ An intelligent, production-ready document summarization web application built wi
 
 DocSummarizer transforms lengthy PDFs, scanned records, receipts, and images into structured, high-impact Markdown summaries featuring executive takeaways, key ideas, and actionable improvement suggestions.
 
+🔗 **Live Demo:** [doc-summarizer-gray.vercel.app](https://doc-summarizer-gray.vercel.app/)
+
 ---
 
 ## 🏛️ Engineering Approach (Evaluation Committee Report)
 
-> Our engineering approach prioritizes low-latency execution, cost efficiency, and resilient error recovery across serverless architectures. By decoupling document ingestion into a dual-engine pipeline, we route compute-heavy optical character recognition (OCR) directly to client-side Web Workers using Tesseract.js while processing digital PDFs via serverless Route Handlers using pdf-parse. This deliberate division of labor eliminates heavy binary dependencies on the server, avoids cold-start execution penalties, and completely prevents Vercel serverless function timeouts on scanned image uploads. On the intelligence layer, we interface with Google’s high-speed Gemini 3.6 Flash model through the official `@google/genai` SDK, enforcing deterministic output quality with specialized system prompts across three distinct summary tiers: Short (Executive TL;DR), Medium (Standard Highlights), and Long (Deep Dive Breakdown). Defensive engineering practices are embedded at every touchpoint: strict client-side 4MB payload validation blocks oversized documents upfront, interactive visual skeletons with live progress meters eliminate perceived latency, and granular try/catch middleware intercepts API rate limits (HTTP 429) to offer non-blocking retry workflows. The entire frontend is built on Next.js 15 App Router and Tailwind CSS, delivering a type-safe, mobile-responsive, production-ready document synthesis assistant.
+> Our engineering approach prioritizes low-latency execution, cost efficiency, and resilient error recovery across serverless architectures. By decoupling document ingestion into a dual-engine pipeline, we route compute-heavy optical character recognition (OCR) directly to client-side Web Workers using Tesseract.js while processing digital PDFs via serverless Route Handlers using pdf-parse. This deliberate division of labor eliminates heavy binary dependencies on the server, avoids cold-start execution penalties, and completely prevents Vercel serverless function timeouts on scanned image uploads. On the intelligence layer, we interface with Google's high-speed Gemini 3.6 Flash model through the official `@google/genai` SDK, enforcing deterministic output quality with specialized system prompts across three distinct summary tiers: Short (Executive TL;DR), Medium (Standard Highlights), and Long (Deep Dive Breakdown). Defensive engineering practices are embedded at every touchpoint: strict client-side 4MB payload validation blocks oversized documents upfront, interactive visual skeletons with live progress meters eliminate perceived latency, and granular try/catch middleware intercepts API rate limits (HTTP 429) to offer non-blocking retry workflows. The entire frontend is built on Next.js 15 App Router and Tailwind CSS, delivering a type-safe, mobile-responsive, production-ready document synthesis assistant.
 
 ---
 
@@ -90,8 +92,8 @@ docsummarizer/
 
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/your-username/docsummarizer.git
-   cd docsummarizer
+   git clone https://github.com/k-xur-i/DocSummarizer.git
+   cd DocSummarizer
    ```
 
 2. **Install dependencies:**
