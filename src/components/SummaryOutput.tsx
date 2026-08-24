@@ -167,7 +167,7 @@ export function SummaryOutput({
                   </h3>
                 </div>
                 <p className="text-xs text-muted-foreground">
-                  Powered by Google Gemini 2.5 Flash
+                  Powered by Google Gemini 3.6 Flash
                 </p>
               </div>
             </div>
@@ -301,7 +301,7 @@ export function SummaryOutput({
                       : "bg-slate-300 dark:bg-slate-700"
                   }`}
                 />
-                <span className="font-medium">2. Gemini 2.5 Synthesis</span>
+                <span className="font-medium">2. Gemini 3.6 Synthesis</span>
               </div>
             </div>
 
@@ -565,7 +565,7 @@ export function SummaryOutput({
             </h4>
             <p className="mt-2 max-w-md text-sm text-muted-foreground leading-relaxed">
               {hasFile
-                ? "Click 'Generate AI Summary' on the left. Gemini 2.5 Flash will analyze the text, extract key ideas, and provide improvement suggestions."
+                ? "Click 'Generate AI Summary' on the left. Gemini 3.6 Flash will analyze the text, extract key ideas, and provide improvement suggestions."
                 : "Drag & drop your PDF or image (max 4MB) on the left. Your structured Markdown summary, core findings, and actionable recommendations will appear here."}
             </p>
           </div>
@@ -576,7 +576,7 @@ export function SummaryOutput({
       <div className="border-t border-border/60 bg-secondary/20 px-6 py-3 text-xs text-muted-foreground flex items-center justify-between">
         <div className="flex items-center gap-2">
           <Cpu className="h-3.5 w-3.5 text-indigo-500" />
-          <span>Gemini 2.5 Flash & Tesseract OCR</span>
+          <span>Gemini 3.6 Flash & Tesseract OCR</span>
         </div>
         <span className="inline-flex items-center gap-1.5">
           <span

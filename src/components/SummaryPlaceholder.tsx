@@ -91,7 +91,7 @@ export function SummaryPlaceholder({
         </h4>
         <p className="mt-2 max-w-md text-sm text-muted-foreground leading-relaxed">
           {hasFile
-            ? "Your document is staged. Click 'Generate Summary' to extract the text and synthesize key insights with Gemini 2.5."
+            ? "Your document is staged. Click 'Generate Summary' to extract the text and synthesize key insights with Gemini 3.6."
             : "Drag and drop your PDF or image on the left panel. Your multi-tier AI summary and key findings will appear here in real time."}
         </p>
 
@@ -131,7 +131,7 @@ export function SummaryPlaceholder({
 
       {/* Footer / Status bar */}
       <div className="border-t border-border/60 bg-secondary/20 px-6 py-3 text-xs text-muted-foreground flex items-center justify-between">
-        <span>Powered by Google Gemini 2.5 Flash</span>
+        <span>Powered by Google Gemini 3.6 Flash</span>
         <span className="inline-flex items-center gap-1">
           <span className="h-2 w-2 rounded-full bg-amber-400" />
           Awaiting input

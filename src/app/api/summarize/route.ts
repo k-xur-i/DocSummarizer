@@ -94,7 +94,7 @@ Strict Formatting & Structure Rules:
     // Call Gemini API inside safe block
     try {
       const response = await ai.models.generateContent({
-        model: "gemini-2.5-flash",
+        model: "gemini-3.6-flash",
         contents: `Document Content to Summarize:\n\n"""\n${text.slice(0, 100000)}\n"""`,
         config: {
           systemInstruction,
@@ -119,7 +119,7 @@ Strict Formatting & Structure Rules:
       return NextResponse.json({
         success: true,
         summary: summaryText,
-        model: "gemini-2.5-flash",
+        model: "gemini-3.6-flash",
         length: targetLength,
       });
     } catch (apiError: any) {
@@ -161,7 +161,7 @@ Strict Formatting & Structure Rules:
             success: false,
             errorType: "AUTH_ERROR",
             error:
-              "Gemini API authentication failed. Please verify that your GEMINI_API_KEY is valid and has access to Gemini 2.5 Flash.",
+              "Gemini API authentication failed. Please verify that your GEMINI_API_KEY is valid and has access to Gemini 3.6 Flash.",
           },
           { status: 401 }
         );

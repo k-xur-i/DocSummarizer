@@ -1,6 +1,6 @@
 # 📄 DocSummarizer - AI Document Summary Assistant
 
-An intelligent, production-ready document summarization web application built with **Next.js 15 (App Router)**, **Tailwind CSS**, **Tesseract.js**, **pdf-parse**, and the **Google Gemini API** (`gemini-2.5-flash`).
+An intelligent, production-ready document summarization web application built with **Next.js 15 (App Router)**, **Tailwind CSS**, **Tesseract.js**, **pdf-parse**, and the **Google Gemini API** (`gemini-3.6-flash`).
 
 DocSummarizer transforms lengthy PDFs, scanned records, receipts, and images into structured, high-impact Markdown summaries featuring executive takeaways, key ideas, and actionable improvement suggestions.
 
@@ -8,7 +8,7 @@ DocSummarizer transforms lengthy PDFs, scanned records, receipts, and images int
 
 ## 🏛️ Engineering Approach (Evaluation Committee Report)
 
-> Our engineering approach prioritizes low-latency execution, cost efficiency, and resilient error recovery across serverless architectures. By decoupling document ingestion into a dual-engine pipeline, we route compute-heavy optical character recognition (OCR) directly to client-side Web Workers using Tesseract.js while processing digital PDFs via serverless Route Handlers using pdf-parse. This deliberate division of labor eliminates heavy binary dependencies on the server, avoids cold-start execution penalties, and completely prevents Vercel serverless function timeouts on scanned image uploads. On the intelligence layer, we interface with Google’s high-speed Gemini 2.5 Flash model through the official `@google/genai` SDK, enforcing deterministic output quality with specialized system prompts across three distinct summary tiers: Short (Executive TL;DR), Medium (Standard Highlights), and Long (Deep Dive Breakdown). Defensive engineering practices are embedded at every touchpoint: strict client-side 4MB payload validation blocks oversized documents upfront, interactive visual skeletons with live progress meters eliminate perceived latency, and granular try/catch middleware intercepts API rate limits (HTTP 429) to offer non-blocking retry workflows. The entire frontend is built on Next.js 15 App Router and Tailwind CSS, delivering a type-safe, mobile-responsive, production-ready document synthesis assistant.
+> Our engineering approach prioritizes low-latency execution, cost efficiency, and resilient error recovery across serverless architectures. By decoupling document ingestion into a dual-engine pipeline, we route compute-heavy optical character recognition (OCR) directly to client-side Web Workers using Tesseract.js while processing digital PDFs via serverless Route Handlers using pdf-parse. This deliberate division of labor eliminates heavy binary dependencies on the server, avoids cold-start execution penalties, and completely prevents Vercel serverless function timeouts on scanned image uploads. On the intelligence layer, we interface with Google’s high-speed Gemini 3.6 Flash model through the official `@google/genai` SDK, enforcing deterministic output quality with specialized system prompts across three distinct summary tiers: Short (Executive TL;DR), Medium (Standard Highlights), and Long (Deep Dive Breakdown). Defensive engineering practices are embedded at every touchpoint: strict client-side 4MB payload validation blocks oversized documents upfront, interactive visual skeletons with live progress meters eliminate perceived latency, and granular try/catch middleware intercepts API rate limits (HTTP 429) to offer non-blocking retry workflows. The entire frontend is built on Next.js 15 App Router and Tailwind CSS, delivering a type-safe, mobile-responsive, production-ready document synthesis assistant.
 
 ---
 
@@ -19,7 +19,7 @@ DocSummarizer transforms lengthy PDFs, scanned records, receipts, and images int
 * **Dual-Engine Text Extraction:**
   * **Digital PDFs:** Server-side parsing via `pdf-parse` Route Handler.
   * **Images & Scanned Documents:** In-browser OCR via `Tesseract.js` Web Worker with live recognition percentage callbacks.
-* **3-Tier AI Summaries (Google Gemini 2.5 Flash):**
+* **3-Tier AI Summaries (Google Gemini 3.6 Flash):**
   1. **Short (TL;DR):** 150–250 words, executive synopsis, 3–5 bullet points, core takeaways, and quick action items.
   2. **Medium (Standard):** 350–550 words, thematic highlights, comprehensive key ideas, and 3–5 improvement suggestions.
   3. **Long (Deep Dive):** 700+ words, exhaustive section-by-section breakdown, evidence/data points, and critical recommendations.
@@ -37,7 +37,7 @@ DocSummarizer transforms lengthy PDFs, scanned records, receipts, and images int
 | **Framework** | Next.js 15 (App Router, React 19) | Server Components, Route Handlers, and client routing |
 | **Language** | TypeScript | End-to-end type safety across components and API routes |
 | **Styling** | Tailwind CSS & Lucide Icons | Responsive modern design system and accessible icons |
-| **AI / LLM** | Google Gemini API (`gemini-2.5-flash`) | High-speed, high-context document summarization |
+| **AI / LLM** | Google Gemini API (`gemini-3.6-flash`) | High-speed, high-context document summarization |
 | **AI SDK** | `@google/genai` | Official Google Gen AI SDK integration |
 | **PDF Extraction** | `pdf-parse` | Serverless Node.js buffer extraction for native PDF text |
 | **OCR Engine** | `Tesseract.js` | Client-side Web Worker OCR for images and scans |
@@ -56,7 +56,7 @@ docsummarizer/
 │   │   │   ├── parse-pdf/
 │   │   │   │   └── route.ts          # Server-side PDF extraction endpoint
 │   │   │   └── summarize/
-│   │   │       └── route.ts          # Gemini 2.5 Flash summarization endpoint
+│   │   │       └── route.ts          # Gemini 3.6 Flash summarization endpoint
 │   │   ├── globals.css               # Design tokens & theme variables
 │   │   ├── layout.tsx                # Root layout & document metadata
 │   │   └── page.tsx                  # Interactive 2-column dashboard

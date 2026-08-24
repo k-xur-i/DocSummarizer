@@ -81,7 +81,7 @@ export default function Home() {
       setProcessingStage("summarizing");
       setProgressPercent(60);
       setProgressStatus(
-        `Synthesizing ${summaryLength} summary with Gemini 2.5 Flash...`
+        `Synthesizing ${summaryLength} summary with Gemini 3.6 Flash...`
       );
 
       const response = await fetch("/api/summarize", {
@@ -250,7 +250,7 @@ export default function Home() {
             <span>•</span>
             <span>Rate-Limit Protected</span>
             <span>•</span>
-            <span>Google Gemini 2.5 Flash</span>
+            <span>Google Gemini 3.6 Flash</span>
           </div>
         </div>
       </footer>
